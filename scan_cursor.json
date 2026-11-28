@@ -1,18 +1,17 @@
 {
   "version": 3,
-  "next_page": 25,
-  "status": "Partial",
-  "scan_complete": false,
-  "last_page": 24,
+  "next_page": 1,
+  "status": "Completed batch",
+  "scan_complete": true,
+  "last_page": 26,
   "pages_read": [
-    22,
-    23,
-    24
+    25,
+    26
   ],
-  "end_detected": false,
-  "last_success": "2026-11-28T23:31:35.561830+00:00",
-  "error": "xxuwqkscmxhjgibuhpwc.supabase.co returned HTTP 401; retry after bounded retry exhausted",
+  "end_detected": true,
+  "last_success": "2026-11-28T23:46:15.077167+00:00",
+  "error": null,
   "last_attempt": "2026-11-28T23:42:19.337409+00:00",
-  "last_deep_page": 24,
-  "last_deep_fingerprint": "7374d4838fbdbbf28225bb6bd74b0027047f2f5097d252fc53f5f9f4b10c686c"
+  "last_deep_page": 25,
+  "last_deep_fingerprint": "027e7214cc64a11f4244330fe94b779c5be4b2756e1f3aaf3c660ec7dd0b676e"
 }
