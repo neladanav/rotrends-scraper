@@ -18,7 +18,7 @@ INGEST_URL = 'https://xxuwqkscmxhjgibuhpwc.supabase.co/functions/v1/dt-scout-ing
 AUDIENCE = 'dt-scoutbase-ingest'
 STATE_FILE = Path(os.environ.get('SCAN_CURSOR_FILE', 'scan_cursor.json'))
 IDENTITY_FILE = Path(os.environ.get('IDENTITY_CACHE_FILE', 'identity_cache.json'))
-MAX_PAGES = max(1, min(20, int(os.environ.get('MAX_PAGES', '3'))))
+MAX_PAGES = max(1, min(20, int(os.environ.get('MAX_PAGES', '6'))))
 ROTATING_MAX_PAGE = max(0, int(os.environ.get('ROTATING_MAX_PAGE', '0')))
 RUN_BUDGET_SECONDS = max(30, min(420, int(os.environ.get('RUN_BUDGET_SECONDS', '420'))))
 _deadline = None
@@ -180,7 +180,7 @@ def parse_row(row, headers):
     links = cells[0].locator('a').all()
     place = next((place_from_url(link.get_attribute('href') or '') for link in links if place_from_url(link.get_attribute('href') or '')), None)
     name = next((link.inner_text().strip() for link in links if link.inner_text().strip() and link.inner_text().strip().lower() not in {'[object object]','no data'}), cells[0].inner_text().strip())
-    if not place or not name:raise CollectionError('A game has no reliable Roblox link or title; no title-based identity was invented.')
+    if not place or not name:return None  # Ignore non-game/promo rows; never invent identity from a title.
     column=lambda pattern, fallback: next((i for i,label in enumerate(headers) if re.search(pattern,label,re.I)),fallback)
     visits_index=column('visits',1);active_index=column('playing|active|ccu|pcu|peak',2);favorite_index=column('favorites|favourites',4)
     raw={key:cells[index].inner_text().strip() for key,index in [('visits',visits_index),('active',active_index),('favorites',favorite_index)]}
@@ -228,10 +228,16 @@ def main():
                     if response and response.status>=400:raise CollectionError(f'RoTrends returned HTTP {response.status}; no retry burst was started.')
                     page.wait_for_timeout(1500)
                     rows=get_game_rows(page);headers=page.locator('table thead th').all_text_contents()
-                    parsed_rows=[]
+                    parsed_rows=[];skipped_rows=0
                     for row in rows:
                         ensure_budget()
-                        parsed_rows.append(parse_row(row,headers))
+                        candidate=parse_row(row,headers)
+                        if candidate is None:
+                            skipped_rows+=1
+                            continue
+                        parsed_rows.append(candidate)
+                    if rows and not parsed_rows:
+                        raise CollectionError('Source page contained rows but no reliable Roblox game identities; cursor retained.')
                     candidates=[candidate for candidate in parsed_rows if not is_excluded(candidate['name'])]
                     fingerprint=hashlib.sha256('|'.join(sorted(str(c['placeId']) for c in parsed_rows)).encode()).hexdigest()
                     previous=state.get('last_deep_fingerprint')
@@ -254,7 +260,7 @@ def main():
                             state['last_deep_page']=number;state['last_deep_fingerprint']=fingerprint
                     state.update(version=3,status='Completed batch',last_page=number,pages_read=pages_read,end_detected=not rows,scan_complete=not rows,last_success=datetime.now(timezone.utc).isoformat(),error=None)
                     atomic_save(STATE_FILE,state);atomic_save(IDENTITY_FILE,cache)
-                    print(f'Page {number}: Scoutbase committed {result.get("queued",0)} canonical candidates for official verification (duplicate delivery: {result.get("duplicate",False)}).')
+                    print(f'Page {number}: Scoutbase committed {result.get("queued",0)} canonical candidates for official verification; skipped {skipped_rows} non-game/invalid row(s) (duplicate delivery: {result.get("duplicate",False)}).')
                     if not rows:break
             finally:browser.close()
         print(f'Batch finished: {len(pages_read)} acknowledged page(s), {queued} candidates staged. Eligibility is decided by Scoutbase using Roblox metrics.')
