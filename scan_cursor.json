@@ -1,16 +1,16 @@
 {
   "version": 3,
-  "next_page": 20,
+  "next_page": 21,
   "status": "Partial",
   "scan_complete": false,
-  "last_page": 19,
+  "last_page": 20,
   "pages_read": [
-    19
+    20
   ],
   "end_detected": false,
-  "last_success": "2026-12-01T09:32:00.934022+00:00",
+  "last_success": "2026-12-01T10:16:17.191107+00:00",
   "error": "A game has no reliable Roblox link or title; no title-based identity was invented.",
-  "last_attempt": "2026-12-01T10:01:44.919866+00:00",
-  "last_deep_page": 19,
-  "last_deep_fingerprint": "0d06aab1088f4387a95a5779f8a8cfec80e9f7245c86638370a3de9d783241b3"
+  "last_attempt": "2026-12-01T10:16:19.450424+00:00",
+  "last_deep_page": 20,
+  "last_deep_fingerprint": "b1b7aac5a794cec383431485e526a803445f7d08dbc6fa6beefca8edc8d064e3"
 }
