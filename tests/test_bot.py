@@ -57,6 +57,28 @@ class CollectorTests(unittest.TestCase):
     def test_current_game_rows_are_unchanged(self):
         game=self.table_row('ant-table-row',7)
         self.assertEqual(bot.get_game_rows(self.table_page([],game_rows=[game])),[game])
+    def test_parse_row_skips_non_game_rows_but_keeps_canonical_roblox_links(self):
+        def make_row(href):
+            first=Mock()
+            link=Mock()
+            link.get_attribute.return_value=href
+            link.inner_text.return_value='Example Game'
+            first.locator.return_value.all.return_value=[link] if href else []
+            first.inner_text.return_value='Example Game\\n@creator'
+            cells=[first]+[Mock() for _ in range(4)]
+            for cell,value in zip(cells[1:],['12K','250','N/A','800']):
+                cell.inner_text.return_value=value
+            row=Mock()
+            row.locator.return_value.all.return_value=cells
+            return row
+        headers=['Game','Visits','Playing','Other','Favorites']
+        self.assertIsNone(bot.parse_row(make_row(None),headers))
+        parsed=bot.parse_row(make_row('https://www.roblox.com/games/12345/Example'),headers)
+        self.assertEqual(parsed['placeId'],12345)
+        self.assertEqual(parsed['name'],'Example Game')
+        self.assertEqual(parsed['visits'],12000)
+        self.assertEqual(parsed['active'],250)
+
     def test_original_title_exclusions_are_preserved(self):
         for name in ['MODDED Game','Reuploaded place','NSFW','Test release']:
             self.assertTrue(bot.is_excluded(name))
