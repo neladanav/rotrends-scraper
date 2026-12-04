@@ -1,17 +1,17 @@
 {
   "version": 3,
-  "next_page": 27,
-  "status": "Partial",
-  "scan_complete": false,
-  "last_page": 26,
+  "next_page": 1,
+  "status": "Completed batch",
+  "scan_complete": true,
+  "last_page": 28,
   "pages_read": [
-    25,
-    26
+    27,
+    28
   ],
-  "end_detected": false,
-  "last_success": "2026-12-04T03:47:03.656778+00:00",
-  "error": "xxuwqkscmxhjgibuhpwc.supabase.co returned HTTP 503; retry after bounded retry exhausted",
+  "end_detected": true,
+  "last_success": "2026-12-04T04:16:13.772068+00:00",
+  "error": null,
   "last_attempt": "2026-12-04T04:02:05.350326+00:00",
-  "last_deep_page": 26,
-  "last_deep_fingerprint": "ba0605e237c6865f4624b074d5343f4867a8eac16a45ae4bb87702d0294b25ef"
+  "last_deep_page": 27,
+  "last_deep_fingerprint": "a592cfb6bea7d18bd907ee1e9bfbbe71fc6a05b80ea9c82c862a13eda5f75a37"
 }
