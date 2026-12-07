@@ -10,7 +10,7 @@
   "end_detected": false,
   "last_success": "2026-12-07T02:02:24.638681+00:00",
   "error": "xxuwqkscmxhjgibuhpwc.supabase.co returned HTTP 503; retry after bounded retry exhausted",
-  "last_attempt": "2026-12-07T02:16:30.109955+00:00",
+  "last_attempt": "2026-12-07T02:31:46.146815+00:00",
   "last_deep_page": 28,
   "last_deep_fingerprint": "91f836b4c9914b4438394563252f131360a57a22c584c89781f721b6d4fdb621"
 }
