@@ -48,7 +48,7 @@ jobs:
         # Leave time within the existing 10-minute job for committing checkpoints.
         timeout-minutes: 8
         env:
-          MAX_PAGES: '6'
+          MAX_PAGES: '8'
           RUN_BUDGET_SECONDS: '420'
         run: python bot.py
       - name: Save collection cursor
