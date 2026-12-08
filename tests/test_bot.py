@@ -164,6 +164,10 @@ class CollectorTests(unittest.TestCase):
             with self.assertRaises(bot.BudgetReached):bot.request_json('https://apis.roblox.com')
             sleep.assert_not_called()
 
+
+    def test_default_batch_sweeps_six_consecutive_pages(self):
+        self.assertEqual(bot.select_pages(19),[19,20,21,22,23,24])
+
 real_select=bot.select_pages
 
 if __name__=='__main__':unittest.main()
