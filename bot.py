@@ -18,7 +18,7 @@ INGEST_URL = 'https://xxuwqkscmxhjgibuhpwc.supabase.co/functions/v1/dt-scout-ing
 AUDIENCE = 'dt-scoutbase-ingest'
 STATE_FILE = Path(os.environ.get('SCAN_CURSOR_FILE', 'scan_cursor.json'))
 IDENTITY_FILE = Path(os.environ.get('IDENTITY_CACHE_FILE', 'identity_cache.json'))
-MAX_PAGES = max(1, min(20, int(os.environ.get('MAX_PAGES', '3'))))
+MAX_PAGES = max(1, min(20, int(os.environ.get('MAX_PAGES', '6'))))
 ROTATING_MAX_PAGE = max(0, int(os.environ.get('ROTATING_MAX_PAGE', '0')))
 RUN_BUDGET_SECONDS = max(30, min(420, int(os.environ.get('RUN_BUDGET_SECONDS', '420'))))
 _deadline = None
@@ -260,7 +260,7 @@ def main():
                             state['last_deep_page']=number;state['last_deep_fingerprint']=fingerprint
                     state.update(version=3,status='Completed batch',last_page=number,pages_read=pages_read,end_detected=not rows,scan_complete=not rows,last_success=datetime.now(timezone.utc).isoformat(),error=None)
                     atomic_save(STATE_FILE,state);atomic_save(IDENTITY_FILE,cache)
-                    print(f'Page {number}: Scoutbase committed {result.get("queued",0)} canonical candidates for official verification; skipped {skipped_rows} non-game/invalid row(s) (duplicate delivery: {result.get("duplicate",False)}).')
+                    print(f'Page {number}: Scoutbase queued {result.get("queued",0)} new canonical candidate(s), skipped {result.get("skippedSaved",0)} already-saved game(s), and ignored {skipped_rows} non-game/invalid row(s) (duplicate delivery: {result.get("duplicate",False)}).')
                     if not rows:break
             finally:browser.close()
         print(f'Batch finished: {len(pages_read)} acknowledged page(s), {queued} candidates staged. Eligibility is decided by Scoutbase using Roblox metrics.')
