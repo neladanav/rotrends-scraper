@@ -165,8 +165,8 @@ class CollectorTests(unittest.TestCase):
             sleep.assert_not_called()
 
 
-    def test_default_batch_sweeps_six_consecutive_pages(self):
-        self.assertEqual(bot.select_pages(19),[19,20,21,22,23,24])
+    def test_default_batch_sweeps_eight_consecutive_pages(self):
+        self.assertEqual(bot.select_pages(19),[19,20,21,22,23,24,25,26])
 
 real_select=bot.select_pages
 
