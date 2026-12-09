@@ -67,9 +67,14 @@ def request_json(url, headers=None, body=None):
             if error.code == 429:
                 try: seconds = max(1, int(retry or '60'))
                 except ValueError: seconds = 60
-                if attempt < 2 and seconds <= 30:
-                    ensure_budget(seconds+5)
-                    print(f'{urlparse(url).hostname} is rate limited; respecting its {seconds}s retry delay.')
+                # Supabase may issue a long Retry-After (for example 180s)
+                # when its Edge Function is throttled. Respect it when the
+                # remaining run budget can absorb the wait and still leave
+                # time to finish the current page; otherwise fail safely so
+                # the persisted cursor resumes this exact page next run.
+                if attempt < 2 and seconds <= 240:
+                    ensure_budget(seconds+45)
+                    print(f'{urlparse(url).hostname} is rate limited; respecting its {seconds}s retry delay before retrying the same idempotent page.')
                     time.sleep(seconds)
                     continue
             elif error.code in {500, 502, 503, 504} and attempt < 2:
