@@ -1,23 +1,21 @@
 {
   "version": 3,
-  "next_page": 28,
-  "status": "Partial",
-  "scan_complete": false,
-  "last_page": 27,
+  "next_page": 1,
+  "status": "Completed batch",
+  "scan_complete": true,
+  "last_page": 33,
   "pages_read": [
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
   ],
-  "end_detected": false,
-  "last_success": "2026-12-09T18:32:04.641054+00:00",
-  "error": "xxuwqkscmxhjgibuhpwc.supabase.co returned HTTP 429; retry after 180",
+  "end_detected": true,
+  "last_success": "2026-12-09T21:02:42.401165+00:00",
+  "error": null,
   "last_attempt": "2026-12-09T20:46:08.104756+00:00",
-  "last_deep_page": 27,
-  "last_deep_fingerprint": "d10bd828dc3583403bda55fb2641074cdd2402ebcc2bc3fb8259942f1084535d"
+  "last_deep_page": 32,
+  "last_deep_fingerprint": "c64fba4748736e4446b1c80e5c9b61205059f1a548b84aaec53877a1a1ea5ae9"
 }
