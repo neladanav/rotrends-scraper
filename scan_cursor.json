@@ -1,23 +1,21 @@
 {
   "version": 3,
-  "next_page": 9,
-  "status": "Completed batch",
+  "next_page": 15,
+  "status": "Partial",
   "scan_complete": false,
-  "last_page": 8,
+  "last_page": 14,
   "pages_read": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
   ],
   "end_detected": false,
-  "last_success": "2026-12-10T08:32:12.921616+00:00",
-  "error": null,
-  "last_attempt": "2026-12-10T07:46:40.846690+00:00",
-  "last_deep_page": 8,
-  "last_deep_fingerprint": "9acfdd730704e87af7afd5b49440ff75daa47dbe6ce4ab552a34d442ccbb264b"
+  "last_success": "2026-12-10T08:46:30.914883+00:00",
+  "error": "RoTrends returned HTTP 429; no retry burst was started.",
+  "last_attempt": "2026-12-10T08:46:31.056051+00:00",
+  "last_deep_page": 14,
+  "last_deep_fingerprint": "d80bd2ae0fc52e2993990a9afc71b29a40ee528815007f5d4794e150c4945250"
 }
