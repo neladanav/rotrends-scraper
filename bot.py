@@ -127,6 +127,31 @@ def page_url(page):
     return urlunparse(parsed._replace(query=urlencode(query)))
 
 
+def goto_with_retry(page, endpoint):
+    """Navigate one source page, respecting a short Retry-After without skipping it."""
+    for attempt in range(2):
+        ensure_budget(45)
+        response = page.goto(endpoint, timeout=30000, wait_until='domcontentloaded')
+        status = getattr(response, 'status', None)
+        if status == 429:
+            headers = getattr(response, 'headers', {}) or {}
+            raw_delay = headers.get('retry-after') or headers.get('Retry-After') or '60'
+            try:
+                delay = max(1, int(float(raw_delay)))
+            except (TypeError, ValueError, OverflowError):
+                delay = 60
+            if attempt == 0 and delay <= 180:
+                ensure_budget(delay + 45)
+                print(f'RoTrends rate-limited this page; respecting its {delay}s Retry-After before retrying the same page.')
+                time.sleep(delay)
+                continue
+            raise CollectionError('RoTrends returned HTTP 429; cursor retained for the next scheduled run.')
+        if status is not None and status >= 400:
+            raise CollectionError(f'RoTrends returned HTTP {status}; no retry burst was started.')
+        return response
+    raise CollectionError('RoTrends rate-limited this page; cursor retained for the next scheduled run.')
+
+
 def place_from_url(url):
     parsed = urlparse(url)
     if parsed.scheme != 'https' or parsed.hostname not in {'www.roblox.com','roblox.com','m.roblox.com'}:
@@ -229,8 +254,7 @@ def main():
                 for number in planned:
                     ensure_budget(45)
                     endpoint=page_url(number)
-                    response=page.goto(endpoint,timeout=30000,wait_until='domcontentloaded')
-                    if response and response.status>=400:raise CollectionError(f'RoTrends returned HTTP {response.status}; no retry burst was started.')
+                    response=goto_with_retry(page,endpoint)
                     page.wait_for_timeout(1500)
                     rows=get_game_rows(page);headers=page.locator('table thead th').all_text_contents()
                     parsed_rows=[];skipped_rows=0

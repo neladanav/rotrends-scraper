@@ -92,6 +92,26 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(query,{'page':[str(number)],'page_size':['50'],'playing_min':['100'],'visits_max':['1000000']})
         self.assertEqual(bot.select_pages(19,3,0),[19,20,21]);self.assertEqual(bot.select_pages(21,2,0),[21,22]);self.assertEqual(bot.select_pages(20,3,20),[20,1,2])
         self.assertEqual([bot.select_pages(n,3,12) for n in [1,4,7,10,13]],[[1,2,3],[4,5,6],[7,8,9],[10,11,12],[1,2,3]])
+    def test_rotrends_browser_429_respects_retry_after_and_retries_same_page(self):
+        page=Mock()
+        limited=Mock(status=429,headers={'retry-after':'5'})
+        success=Mock(status=200,headers={})
+        page.goto.side_effect=[limited,success]
+        with patch.object(bot,'_deadline',None),patch.object(bot.time,'sleep') as sleep:
+            self.assertIs(bot.goto_with_retry(page,'https://www.rotrends.com/games?page=13'),success)
+        self.assertEqual(page.goto.call_count,2)
+        self.assertEqual(page.goto.call_args_list[0].args,page.goto.call_args_list[1].args)
+        sleep.assert_called_once_with(5)
+
+    def test_rotrends_browser_429_defers_when_retry_after_is_too_long(self):
+        page=Mock()
+        page.goto.return_value=Mock(status=429,headers={'retry-after':'300'})
+        with patch.object(bot,'_deadline',None),patch.object(bot.time,'sleep') as sleep:
+            with self.assertRaisesRegex(bot.CollectionError,'cursor retained'):
+                bot.goto_with_retry(page,'https://www.rotrends.com/games?page=13')
+        self.assertEqual(page.goto.call_count,1)
+        sleep.assert_not_called()
+
     def test_rate_limit_respects_retry_after_before_one_retry(self):
         from urllib.error import HTTPError
         from io import BytesIO
