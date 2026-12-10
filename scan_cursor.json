@@ -1,21 +1,21 @@
 {
   "version": 3,
-  "next_page": 21,
+  "next_page": 27,
   "status": "Partial",
   "scan_complete": false,
-  "last_page": 20,
+  "last_page": 26,
   "pages_read": [
-    15,
-    16,
-    17,
-    18,
-    19,
-    20
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
   ],
   "end_detected": false,
-  "last_success": "2026-12-10T02:02:13.422691+00:00",
+  "last_success": "2026-12-10T02:17:21.411947+00:00",
   "error": "RoTrends returned HTTP 429; no retry burst was started.",
-  "last_attempt": "2026-12-10T02:02:13.595201+00:00",
-  "last_deep_page": 20,
-  "last_deep_fingerprint": "a5216063aefd85bd61dc5b4265b5a9f78e363d788b3164bef7bcf253a33114bc"
+  "last_attempt": "2026-12-10T02:17:21.572485+00:00",
+  "last_deep_page": 26,
+  "last_deep_fingerprint": "2517c34951055089ea090cead14d7f96cea789b3c9cd0869ef767124c3452911"
 }
