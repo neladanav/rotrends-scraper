@@ -70,7 +70,7 @@ def request_json(url, headers=None, body=None):
                 # Respect provider throttling and retry the same idempotent request
                 # a few more times. The persisted page cursor is only advanced after
                 # Scoutbase acknowledges ingestion, so exhaustion safely resumes here.
-                if attempt < 4 and seconds <= 60:
+                if attempt < 4 and seconds <= 180:
                     ensure_budget(seconds+45)
                     print(f'{urlparse(url).hostname} is rate limited; respecting its {seconds}s retry delay before retrying the same idempotent page.')
                     time.sleep(seconds)
