@@ -1,23 +1,22 @@
 {
   "version": 3,
-  "next_page": 25,
-  "status": "Completed batch",
+  "next_page": 32,
+  "status": "Partial",
   "scan_complete": false,
-  "last_page": 24,
+  "last_page": 31,
   "pages_read": [
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
   ],
   "end_detected": false,
-  "last_success": "2026-12-11T12:33:07.399554+00:00",
-  "error": null,
-  "last_attempt": "2026-12-11T12:01:48.847630+00:00",
-  "last_deep_page": 24,
-  "last_deep_fingerprint": "213d0a57f06c9f44e4c67df865fb7242ea8a83f292bddd432d3daa07eba323fc"
+  "last_success": "2026-12-11T12:47:39.883620+00:00",
+  "error": "apis.roblox.com returned HTTP 429; retry after 5",
+  "last_attempt": "2026-12-11T12:47:53.852942+00:00",
+  "last_deep_page": 31,
+  "last_deep_fingerprint": "07929e8c26838917537c41e06467ef957c0daf83982e68d553b5e1e45a93da11"
 }
