@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode, urlparse, parse_qsl, urlunparse
 from urllib.request import Request, urlopen
 
-BASE_URL = 'https://www.rotrends.com/games?page=1&page_size=50&playing_min=100&visits_max=1000000'
+BASE_URL = 'https://www.rotrends.com/games?page=1&page_size=50&playing_min=50&visits_max=500000'
 INGEST_URL = 'https://xxuwqkscmxhjgibuhpwc.supabase.co/functions/v1/dt-scout-ingest'
 AUDIENCE = 'dt-scoutbase-ingest'
 STATE_FILE = Path(os.environ.get('SCAN_CURSOR_FILE', 'scan_cursor.json'))
