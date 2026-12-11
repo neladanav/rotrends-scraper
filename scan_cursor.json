@@ -1,14 +1,23 @@
 {
   "version": 3,
-  "next_page": 1,
-  "status": "Criteria reset for strict 500K acquisition filter",
+  "next_page": 9,
+  "status": "Completed batch",
   "scan_complete": false,
-  "last_page": 0,
-  "pages_read": [],
+  "last_page": 8,
+  "pages_read": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
   "end_detected": false,
-  "last_success": "2026-12-11T11:47:06.142605+00:00",
+  "last_success": "2026-12-11T12:10:25.530824+00:00",
   "error": null,
   "last_attempt": "2026-12-11T12:01:48.847630+00:00",
-  "last_deep_page": 0,
-  "last_deep_fingerprint": ""
+  "last_deep_page": 8,
+  "last_deep_fingerprint": "f7519d9e22b4bbe40f4bb06d0218e24b21e924a17f805a90d93d157138499233"
 }
