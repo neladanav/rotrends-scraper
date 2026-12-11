@@ -57,7 +57,7 @@ def alarm_budget(_signum, _frame):
 def request_json(url, headers=None, body=None):
     payload = None if body is None else json.dumps(body).encode()
     request = Request(url, data=payload, headers={'Accept':'application/json', **({'Content-Type':'application/json'} if payload else {}), **(headers or {})})
-    for attempt in range(3):
+    for attempt in range(5):
         ensure_budget()
         try:
             with urlopen(request, timeout=min(25, max(0.1,remaining_seconds()))) as response:
@@ -67,21 +67,18 @@ def request_json(url, headers=None, body=None):
             if error.code == 429:
                 try: seconds = max(1, int(retry or '60'))
                 except ValueError: seconds = 60
-                # Supabase may issue a long Retry-After (for example 180s)
-                # when its Edge Function is throttled. Respect it when the
-                # remaining run budget can absorb the wait and still leave
-                # time to finish the current page; otherwise fail safely so
-                # the persisted cursor resumes this exact page next run.
-                if attempt < 2 and seconds <= 240:
+                # Respect provider throttling and retry the same idempotent request
+                # a few more times. The persisted page cursor is only advanced after
+                # Scoutbase acknowledges ingestion, so exhaustion safely resumes here.
+                if attempt < 4 and seconds <= 60:
                     ensure_budget(seconds+45)
                     print(f'{urlparse(url).hostname} is rate limited; respecting its {seconds}s retry delay before retrying the same idempotent page.')
                     time.sleep(seconds)
                     continue
-            elif error.code in {500, 502, 503, 504} and attempt < 2:
-                # A 503 from Scoutbase can be a short-lived database queue/backpressure
-                # response. Re-send the exact same page: ingestion is idempotent by
+            elif error.code in {500, 502, 503, 504} and attempt < 4:
+                # Re-send the exact same page: ingestion is idempotent by
                 # GitHub run/attempt/page, so an uncertain first response cannot duplicate it.
-                seconds = min(20, 5 * (2 ** attempt))
+                seconds = min(30, 5 * (2 ** attempt))
                 ensure_budget(seconds+5)
                 print(f'{urlparse(url).hostname} returned transient HTTP {error.code}; retrying in {seconds}s.')
                 time.sleep(seconds)
