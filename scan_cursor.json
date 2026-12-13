@@ -1,7 +1,7 @@
 {
   "version": 3,
   "next_page": 33,
-  "status": "Completed batch",
+  "status": "Partial",
   "scan_complete": false,
   "last_page": 32,
   "pages_read": [
@@ -16,8 +16,8 @@
   ],
   "end_detected": false,
   "last_success": "2026-12-13T11:18:19.094560+00:00",
-  "error": null,
-  "last_attempt": "2026-12-11T12:47:53.852942+00:00",
+  "error": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.rotrends.com/games?page=33&page_size=50&playing_min=50&visits_max=500000\", waiting until \"domcontentloaded\"\n",
+  "last_attempt": "2026-12-13T11:31:51.571636+00:00",
   "last_deep_page": 32,
   "last_deep_fingerprint": "1c7ccf8bb2b966aad1c8ce3f74e5ad5f6a2d9dbd3c8299beebbb299fe1e7c276"
 }
