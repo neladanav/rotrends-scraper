@@ -3,12 +3,12 @@
   "next_page": 1,
   "status": "Completed batch",
   "scan_complete": true,
-  "last_page": 33,
+  "last_page": 1,
   "pages_read": [
-    33
+    1
   ],
   "end_detected": true,
-  "last_success": "2026-12-16T20:31:55.838501+00:00",
+  "last_success": "2026-12-16T20:46:25.261095+00:00",
   "error": null,
   "last_attempt": "2026-12-13T11:31:51.571636+00:00",
   "last_deep_page": 32,
