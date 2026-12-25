@@ -1,21 +1,14 @@
 {
   "version": 3,
-  "next_page": 25,
+  "next_page": 1,
   "status": "Completed batch",
-  "scan_complete": false,
-  "last_page": 24,
+  "scan_complete": true,
+  "last_page": 25,
   "pages_read": [
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24
+    25
   ],
-  "end_detected": false,
-  "last_success": "2026-12-25T03:33:31.893383+00:00",
+  "end_detected": true,
+  "last_success": "2026-12-25T03:46:12.716578+00:00",
   "error": null,
   "last_attempt": "2026-12-19T11:03:51.911791+00:00",
   "last_deep_page": 24,
