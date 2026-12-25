@@ -1,16 +1,23 @@
 {
   "version": 3,
-  "next_page": 1,
+  "next_page": 9,
   "status": "Completed batch",
-  "scan_complete": true,
-  "last_page": 25,
+  "scan_complete": false,
+  "last_page": 8,
   "pages_read": [
-    25
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
   ],
-  "end_detected": true,
-  "last_success": "2026-12-25T00:46:20.513336+00:00",
+  "end_detected": false,
+  "last_success": "2026-12-25T01:03:23.131610+00:00",
   "error": null,
   "last_attempt": "2026-12-19T11:03:51.911791+00:00",
-  "last_deep_page": 24,
-  "last_deep_fingerprint": "f10b4b68fd5b8f11289c7756415b37c8187f0907ce4cc03ca89bbe280f9431ce"
+  "last_deep_page": 8,
+  "last_deep_fingerprint": "c5902fa8018c63bd25d0332147678bce8c7c0251aeeaa4b87e24bbdf198d2119"
 }
