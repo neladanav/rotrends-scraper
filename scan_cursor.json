@@ -1,7 +1,7 @@
 {
   "version": 3,
   "next_page": 9,
-  "status": "Completed batch",
+  "status": "Partial",
   "scan_complete": false,
   "last_page": 8,
   "pages_read": [
@@ -16,8 +16,8 @@
   ],
   "end_detected": false,
   "last_success": "2026-12-30T15:17:49.170920+00:00",
-  "error": null,
-  "last_attempt": "2026-12-19T11:03:51.911791+00:00",
+  "error": "RoTrends returned HTTP 429; cursor retained for the next scheduled run.",
+  "last_attempt": "2026-12-30T15:32:43.917235+00:00",
   "last_deep_page": 8,
   "last_deep_fingerprint": "fbc751cfc9b484760ce41fdc6aa6ab1e31057097a2ba9c780d7cac3049b61566"
 }
